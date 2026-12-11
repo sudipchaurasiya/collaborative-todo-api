@@ -1,0 +1,113 @@
+
+# ==============================================================
+# Collaborative To-Do List REST API
+# Testing with VS Code REST Client
+# Start server using: npm run dev
+# ==============================================================
+
+@host = http://localhost:5000
+@taskId = {{createTask.response.body.$.data._id}}
+
+### 1. Get all tasks
+GET {{host}}/api/tasks
+
+### 2. Create a new task
+# @name createTask
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete Web Design Assignment",
+  "description": "Develop and test the Collaborative To-Do List REST API",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T10:00:00.000Z"
+}
+
+### 3. Get the newly created task
+GET {{host}}/api/tasks/{{taskId}}
+
+### 4. Update the task
+PATCH {{host}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "description": "REST API development and testing completed",
+  "isCompleted": true
+}
+
+### 5. Get all tasks after updating
+GET {{host}}/api/tasks
+
+### 6. Delete the task
+DELETE {{host}}/api/tasks/{{taskId}}
+
+### 7. Verify task deletion
+GET {{host}}/api/tasks
+
+
+### 8. Create task without title (validation test)
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "Testing missing title validation",
+  "isCompleted": false
+}
+
+
+### 9. Create task with empty title
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "description": "Testing empty title validation",
+  "isCompleted": false
+}
+
+
+### 10. Get task using an invalid ID
+GET {{host}}/api/tasks/invalid123
+
+
+### 11. Get a task that does not exist
+GET {{host}}/api/tasks/507f1f77bcf86cd799439011
+
+
+### 12. Update a task that does not exist
+PATCH {{host}}/api/tasks/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "title": "Updated task",
+  "isCompleted": true
+}
+
+
+### 13. Update with invalid isCompleted value
+PATCH {{host}}/api/tasks/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "isCompleted": "yes"
+}
+
+
+### 14. Get tasks with an invalid completed filter
+GET {{host}}/api/tasks?completed=yes
+
+
+### 15. Send malformed JSON
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Test malformed JSON",
+  "isCompleted": false,
+
+
+### 16. Test unexpected server error
+GET {{host}}/test-error
+
+### 17. Check API welcome route
+GET {{host}}/
